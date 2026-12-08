@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bíblia para Colorir + Devocional — Assista ao vídeo</title>
+<meta name="description" content="Assista ao vídeo e veja por dentro o kit com 30 desenhos bíblicos para colorir e o devocional em família de 30 dias, em cerca de 10 minutos por dia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#20241C;color:#fff;font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 48px}
+  .wrap{width:100%;max-width:860px;text-align:center}
+  .eyebrow{color:#9CC4A5;font-weight:800;letter-spacing:.14em;font-size:13px;text-transform:uppercase;margin-bottom:12px}
+  h1{font-size:clamp(24px,4.5vw,38px);font-weight:900;line-height:1.15;margin-bottom:8px}
+  h1 span{color:#9CC4A5}
+  .sub{color:#C9CFC0;font-size:clamp(15px,2.5vw,18px);line-height:1.5;margin-bottom:22px}
+  .vsl-frame{position:relative;aspect-ratio:16/9;background:#141810;border:1px solid #46523C;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .vsl-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .cta{display:inline-block;margin-top:26px;background:#3E6B4A;color:#fff;font-weight:900;font-size:clamp(17px,3vw,21px);text-decoration:none;padding:18px 34px;border-radius:12px;box-shadow:0 8px 24px rgba(62,107,74,.4)}
+  .cta:hover{filter:brightness(1.1)}
+  .cta-note{margin-top:12px;color:#C9CFC0;font-size:14px}
+  .guarantee{margin-top:26px;border:1px solid #46523C;border-radius:12px;padding:16px 18px;color:#E6EBDD;font-size:15px;line-height:1.55;background:#2A2F24}
+  .guarantee strong{color:#9CC4A5}
+  .secure{margin-top:14px;color:#98A48C;font-size:13px}
+</style>
+<!-- Meta Pixel — Bíblia para Colorir + Devocional (pixel único dos 5 produtos, ID 2202247643705698) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2202247643705698');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2202247643705698&ev=PageView&noscript=1" /></noscript>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Assista até o final — 12 minutos</div>
+    <h1>Colorir a Bíblia juntos: <span>30 desenhos</span> + 30 dias de fé em família</h1>
+    <p class="sub">Um momento de fé de verdade em casa, em cerca de 10 minutos por dia: história, desenho, pergunta e oração prontos para pai, mãe e filhos fazerem juntos.</p>
+    <div class="vsl-frame">
+      <video controls preload="metadata" poster="../assets/thumb-vsl-biblia.png" src="../assets/biblia-para-colorir-vsl-longa.mp4" playsinline></video>
+    </div>
+    <a class="cta" href="https://pay.cakto.com.br/p9t59g4_1420025" onclick="if(window.fbq)fbq('track','InitiateCheckout')">QUERO O KIT POR R$ 19,90</a>
+    <p class="cta-note">Total no checkout: R$ 20,89 (R$ 19,90 + R$ 0,99 de taxa de serviço da Cakto) · Pagamento único</p>
+    <div class="guarantee"><strong>Garantia de 7 dias:</strong> Você tem 7 dias para pedir seu dinheiro de volta, sem perguntas, reembolso integral.</div>
+    <p class="secure">🔒 Compra protegida pela Cakto · 7 dias de garantia</p>
+  </div>
+
+<!-- Rastreamento de funil (Meta Pixel) — página VSL -->
+<script>
+  (function () {
+    "use strict";
+    var CONTENT_NAME = "Bíblia para Colorir + Devocional";
+    function track(name, params, standard) {
+      if (typeof window.fbq !== "function") return;
+      var p = { content_name: CONTENT_NAME };
+      if (params) { for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k]; } }
+      try { window.fbq(standard ? "track" : "trackCustom", name, p); } catch (e) {}
+    }
+    track("ViewContent", { value: 19.90, currency: "BRL", content_type: "product" }, true);
+    var fired = {}, maxWatch = 0;
+    function once(key) { if (fired[key]) return false; fired[key] = true; return true; }
+    var video = document.querySelector("video");
+    if (video) {
+      video.addEventListener("play", function () { if (once("vslplay")) track("VSLPlay", { page: "vsl" }); });
+      video.addEventListener("timeupdate", function () {
+        if (!video.duration) return;
+        var wp = Math.round((video.currentTime / video.duration) * 100);
+        if (wp > maxWatch) maxWatch = wp;
+        [25,50,75,95].forEach(function (q) {
+          if (wp >= q && once("vslwatch"+q)) track("VSLWatch"+q, { watch_percent: q, page: "vsl" });
+        });
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".cta"), function (btn) {
+      btn.addEventListener("click", function () { track("CTAClick", { button_location: "vsl", button_text: btn.textContent.replace(/\s+/g, " ").trim() }); });
+    });
+    setTimeout(function () { track("TimeOnPage30s", { seconds: 30 }); }, 30000);
+    setTimeout(function () { track("TimeOnPage60s", { seconds: 60 }); }, 60000);
+    window.addEventListener("pagehide", function () {
+      if (!once("pagehide")) return;
+      track("PageHide", { page: "vsl", max_watch_percent: maxWatch });
+    });
+  })();
+</script>
+</body>
+</html>
