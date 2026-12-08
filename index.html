@@ -117,6 +117,10 @@ src="https://www.facebook.com/tr?id=2202247643705698&ev=PageView&noscript=1"
   .sub{margin-top:16px;font-size:1.13rem;color:var(--ink-2);line-height:1.55}
   .sub strong{color:var(--ink)}
   .hero-points{list-style:none;padding:0;margin:20px 0 22px;display:grid;gap:10px}
+  .vsl-slot{margin:22px 0 6px}
+  .vsl-frame{position:relative;aspect-ratio:16/9;background:#20241C;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 16px 40px rgba(51,41,31,.22)}
+  .vsl-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vsl-note{color:var(--muted);font-size:.9rem;margin-top:8px}
   .hero-points li{display:flex;gap:11px;align-items:flex-start;font-weight:700;color:var(--ink-2);font-size:1rem}
   .check{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--sage-soft);color:var(--sage-dark);display:grid;place-items:center;font-size:.85rem;font-weight:900;margin-top:1px}
   .hero-img{position:relative}
@@ -315,6 +319,11 @@ src="https://www.facebook.com/tr?id=2202247643705698&ev=PageView&noscript=1"
         <span class="badge"><i></i> Para famílias cristãs • Crianças de 3 a 10 anos</span>
         <h1>Colorir a Bíblia juntos: <em>30 desenhos</em> + <span class="hl-sage">30 dias de fé</span> em família</h1>
         <p class="sub">Um kit simples e divertido para tirar as crianças da tela e criar um momento de fé de verdade em casa: <strong>30 desenhos para colorir com temas bíblicos + um devocional de 30 dias</strong> feito para pai, mãe e filhos fazerem juntos — em cerca de 10 minutos por dia.</p>
+        <!-- ============ VSL LONGA (11 min 44 s) — vídeo real, hospedado junto com a LP ============ -->
+        <section class="vsl-slot" id="vsl" data-vsl="publicada">
+          <div class="vsl-frame"><video controls preload="metadata" poster="assets/thumb-vsl-biblia.png" src="assets/biblia-para-colorir-vsl-longa.mp4" playsinline></video></div>
+          <p class="vsl-note">Assista: a apresentadora mostra o kit por dentro — os desenhos, o devocional de 30 dias e a oferta — com legenda.</p>
+        </section>
         <ul class="hero-points">
           <li><span class="check">✓</span> Sem preparar nada: é só imprimir, pegar os lápis e começar</li>
           <li><span class="check">✓</span> Cada dia tem história, desenho, pergunta e oração prontos</li>
@@ -862,6 +871,22 @@ src="https://www.facebook.com/tr?id=2202247643705698&ev=PageView&noscript=1"
       hideFired = true;
       send('PageHide', { last_section: lastSection, max_scroll: maxScroll });
     });
+
+    // Vídeo da VSL — play e progresso assistido
+    (function(){
+      var video = document.querySelector('#vsl video') || document.querySelector('video');
+      if (!video) return;
+      var firedV = {};
+      function onceV(k){ if (firedV[k]) return false; firedV[k] = true; return true; }
+      video.addEventListener('play', function(){ if (onceV('vslplay')) send('VSLPlay', {}); });
+      video.addEventListener('timeupdate', function(){
+        if (!video.duration) return;
+        var wp = Math.round((video.currentTime / video.duration) * 100);
+        [25,50,75,95].forEach(function(q){
+          if (wp >= q && onceV('vslwatch'+q)) send('VSLWatch'+q, { watch_percent: q });
+        });
+      });
+    })();
   })();
 </script>
 <script>
