@@ -321,7 +321,7 @@ src="https://www.facebook.com/tr?id=2202247643705698&ev=PageView&noscript=1"
         <p class="sub">Um kit simples e divertido para tirar as crianças da tela e criar um momento de fé de verdade em casa: <strong>30 desenhos para colorir com temas bíblicos + um devocional de 30 dias</strong> feito para pai, mãe e filhos fazerem juntos — em cerca de 10 minutos por dia.</p>
         <!-- ============ VSL LONGA (11 min 44 s) — vídeo real, hospedado junto com a LP ============ -->
         <section class="vsl-slot" id="vsl" data-vsl="publicada">
-          <div class="vsl-frame"><video controls preload="metadata" poster="assets/thumb-vsl-biblia.png" src="assets/biblia-para-colorir-vsl-longa.mp4" playsinline></video></div>
+          <div class="vsl-frame"><video controls autoplay muted preload="auto" poster="assets/thumb-vsl-biblia.png" src="assets/biblia-para-colorir-vsl-longa.mp4" playsinline></video></div>
           <p class="vsl-note">Assista: a apresentadora mostra o kit por dentro — os desenhos, o devocional de 30 dias e a oferta — com legenda.</p>
         </section>
         <ul class="hero-points">
@@ -891,6 +891,22 @@ src="https://www.facebook.com/tr?id=2202247643705698&ev=PageView&noscript=1"
 </script>
 <script>
 document.querySelectorAll('a.cta[href*="pay.cakto.com.br"]').forEach(function(a){a.addEventListener('click',function(){if(window.fbq){fbq('track','InitiateCheckout');}});});
+</script>
+
+<script>
+(function(){
+  var v = document.querySelector('video');
+  if(!v) return;
+  v.muted = true;
+  var p = v.play(); if(p && p.catch) p.catch(function(){});
+  var b = document.createElement('button');
+  b.textContent = '\uD83D\uDD0A Toque para ativar o som';
+  b.setAttribute('style','position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9999;background:#111;color:#fff;border:2px solid #fff;border-radius:999px;padding:12px 20px;font:600 15px system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer');
+  b.addEventListener('click', function(){ v.muted = false; v.volume = 1; try{ v.currentTime = 0; }catch(e){} v.play(); b.remove(); });
+  v.addEventListener('volumechange', function(){ if(!v.muted) b.remove(); });
+  document.body.appendChild(b);
+  setTimeout(function(){ if(document.body.contains(b) && (v.paused || !v.muted)) b.remove(); }, 20000);
+})();
 </script>
 </body>
 </html>
